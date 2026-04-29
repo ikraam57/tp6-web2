@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Exercice 3</title>
+</head>
+<body>
+
+<ul id="liste">
+  <li data-prix="12.50" data-stock="8">Stylo rouge</li>
+  <li data-prix="45.00" data-stock="0">Carnet premium</li>
+  <li data-prix="3.99" data-stock="25">Gomme</li>
+  <li data-prix="8.20" data-stock="2">Regle 30cm</li>
+</ul>
+
+<p id="resultat"></p>
+
+<script>
+const items = document.querySelectorAll("#liste li");
+const result = document.getElementById("resultat");
+
+items.forEach(li => {
+  li.dataset.nbClics = 0;
+
+  li.addEventListener("click", () => {
+    li.dataset.nbClics++;
+
+    const stock = +li.dataset.stock;
+    const prix = li.dataset.prix;
+
+    let color = "green";
+    if (stock === 0) color = "red";
+    else if (stock <= 3) color = "orange";
+
+    li.style.color = color;
+
+    result.textContent =
+      `Produit : ${li.textContent} | Prix : ${prix}€ | Stock : ${stock} | Clics : ${li.dataset.nbClics}` +
+      (stock === 0 ? " (Rupture de stock)" : "");
+  });
+});
+</script>
+
+</body>
+</html>

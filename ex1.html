@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercice 1</title>
+</head>
+<body>
+
+<h1 id="titre">Bienvenue sur ma page</h1>
+<p id="intro">Ceci est le texte d'introduction.</p>
+
+<button id="btnModifier">Modifier le contenu</button>
+<button id="btnAfficher">Afficher outerHTML</button>
+
+<div id="sortie"></div>
+
+<script>
+const titre = document.getElementById("titre");
+const intro = document.getElementById("intro");
+const sortie = document.getElementById("sortie");
+
+document.getElementById("btnModifier").onclick = () => {
+  titre.textContent = "Titre modifie par JavaScript !";
+  intro.innerHTML = 'Ce texte a ete injecte via <strong>innerHTML</strong>.';
+};
+
+document.getElementById("btnAfficher").onclick = () => {
+  sortie.textContent = titre.outerHTML;
+};
+</script>
+
+</body>
+</html>

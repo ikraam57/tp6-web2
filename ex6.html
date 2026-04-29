@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Exercice 6</title>
+</head>
+<body>
+
+<h2>Detecteur de touches</h2>
+
+<div id="afficheur"><p>Aucune touche detenue.</p></div>
+
+<ul id="listeHistorique"></ul>
+
+<script>
+const afficheur = document.getElementById("afficheur");
+const hist = document.getElementById("listeHistorique");
+let history = [];
+
+function updateHistory() {
+  hist.innerHTML = "";
+  history.slice(-5).forEach(k => {
+    const li = document.createElement("li");
+    li.textContent = k;
+    hist.appendChild(li);
+  });
+}
+
+window.addEventListener("keydown", (e) => {
+
+  if (e.key === "Escape") {
+    history = [];
+    updateHistory();
+    afficheur.innerHTML = "<p>Reset.</p>";
+    return;
+  }
+
+  history.push(e.key);
+
+  afficheur.innerHTML = `
+    <p>Touche : ${e.key}</p>
+    <p>Code : ${e.code}</p>
+    <p>Shift : ${e.shiftKey}</p>
+    <p>Ctrl : ${e.ctrlKey}</p>
+    <p>Alt : ${e.altKey}</p>
+  `;
+
+  updateHistory();
+
+  let bg = "#eee";
+  if (e.key.length === 1) bg = "lightblue";
+  else if (e.key.startsWith("F")) bg = "lightgreen";
+  else if (e.key.includes("Arrow")) bg = "violet";
+
+  afficheur.style.background = bg;
+});
+</script>
+
+</body>
+</html>

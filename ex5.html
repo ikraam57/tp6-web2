@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Exercice 5</title>
+</head>
+<body>
+
+<h2>Ma liste de taches</h2>
+
+<div>
+  <input id="champTache" placeholder="Nouvelle tache...">
+  <button id="btnAjouter">Ajouter</button>
+</div>
+
+<ul id="listeTaches"></ul>
+
+<script>
+const input = document.getElementById("champTache");
+const list = document.getElementById("listeTaches");
+
+document.getElementById("btnAjouter").onclick = () => {
+  if (!input.value.trim()) return;
+
+  const li = document.createElement("li");
+  li.dataset.created = new Date().toLocaleDateString();
+
+  const span = document.createElement("span");
+  span.textContent = input.value;
+
+  const btn = document.createElement("button");
+  btn.textContent = "Supprimer";
+
+  btn.onclick = () => list.removeChild(li);
+
+  li.appendChild(span);
+  li.appendChild(btn);
+
+  list.insertBefore(li, list.firstChild);
+
+  input.value = "";
+};
+</script>
+
+</body>
+</html>

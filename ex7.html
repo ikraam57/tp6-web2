@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Exercice 7</title>
+
+<style>
+#zone {
+  position: relative;
+  width: 600px;
+  height: 400px;
+  background: linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);
+  border-radius: 12px;
+  cursor: none;
+  overflow: hidden;
+}
+
+#curseur {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: #e94560;
+  border-radius: 50%;
+  transform: translate(-50%,-50%);
+}
+</style>
+</head>
+<body>
+
+<div id="zone">
+  <div id="curseur"></div>
+  <p id="coordonnees"></p>
+</div>
+
+<script>
+const zone = document.getElementById("zone");
+const cursor = document.getElementById("curseur");
+const coord = document.getElementById("coordonnees");
+
+zone.addEventListener("mousemove", e => {
+  cursor.style.left = e.offsetX + "px";
+  cursor.style.top = e.offsetY + "px";
+
+  coord.textContent =
+    `X:${e.offsetX} Y:${e.offsetY} | Page(${e.pageX},${e.pageY})`;
+});
+
+zone.addEventListener("mouseenter", () => {
+  cursor.style.width = "30px";
+  cursor.style.height = "30px";
+});
+
+zone.addEventListener("mouseleave", () => {
+  cursor.style.width = "20px";
+  cursor.style.height = "20px";
+  coord.textContent = "Deplacez votre souris ici.";
+});
+
+zone.addEventListener("click", e => {
+  const spark = document.createElement("span");
+  spark.style.position = "absolute";
+  spark.style.left = e.offsetX + "px";
+  spark.style.top = e.offsetY + "px";
+  spark.style.width = "10px";
+  spark.style.height = "10px";
+  spark.style.background = "yellow";
+  spark.style.borderRadius = "50%";
+
+  zone.appendChild(spark);
+
+  setTimeout(() => spark.remove(), 500);
+});
+</script>
+
+</body>
+</html>

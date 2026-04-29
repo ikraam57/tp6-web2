@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Tableau de bord - Etudiants</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #f4f6f9;
+  margin: 20px;
+}
+
+header {
+  margin-bottom: 15px;
+}
+
+input {
+  padding: 8px;
+  margin: 5px;
+}
+
+button {
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  background: white;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: center;
+}
+
+tr:nth-child(even) {
+  background: #f9f9f9;
+}
+
+tr.hover {
+  background: #dff0ff;
+}
+
+.badge {
+  padding: 3px 8px;
+  border-radius: 5px;
+  color: white;
+}
+
+.insuffisant { background: red; }
+.passable { background: orange; }
+.assez { background: gold; color: black; }
+.bien { background: dodgerblue; }
+.tresbien { background: green; }
+
+#statistiques {
+  margin-top: 15px;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div id="app">
+
+<header>
+  <h1>Tableau de bord - Etudiants</h1>
+  <input type="text" id="recherche" placeholder="Rechercher un etudiant...">
+</header>
+
+<div id="formulaireAjout">
+  <input type="text" id="nom" placeholder="Nom">
+  <input type="text" id="prenom" placeholder="Prenom">
+  <input type="number" id="note" placeholder="Note /20" min="0" max="20">
+  <button id="btnAjouter">Ajouter</button>
+</div>
+
+<table>
+<thead>
+<tr>
+  <th data-col="nom">Nom</th>
+  <th data-col="prenom">Prenom</th>
+  <th data-col="note">Note</th>
+  <th>Mention</th>
+  <th>Actions</th>
+</tr>
+</thead>
+
+<tbody id="corpsTableau"></tbody>
+</table>
+
+<footer id="statistiques"></footer>
+
+</div>
+
+<script>
+
+const tbody = document.getElementById("corpsTableau");
+const stats = document.getElementById("statistiques");
+const recherche = document.getElementById("recherche");
+
+let ordre = {};
+
+// ---------- AJOUT ----------
+document.getElementById("btnAjouter").onclick = () => {
+
+  const nom = document.getElementById("nom").value.trim();
+  const prenom = document.getElementById("prenom").value.trim();
+  const note = document.getElementById("note").value.trim();
+
+  if (!nom || !prenom || note === "") return;
+
+  const tr = document.createElement("tr");
+
+  tr.dataset.nom = nom.toLowerCase();
+  tr.dataset.prenom = prenom.toLowerCase();
+  tr.dataset.note = note;
+
+  // Nom
+  const tdNom = document.createElement("td");
+  tdNom.textContent = nom;
+
+  // Prenom
+  const tdPrenom = document.createElement("td");
+  tdPrenom.textContent = prenom;
+
+  // Note
+  const tdNote = document.createElement("td");
+  tdNote.textContent = note;
+
+  // Mention
+  const tdMention = document.createElement("td");
+
+  let mention = "";
+  let cls = "";
+
+  if (note < 10) { mention = "Insuffisant"; cls = "insuffisant"; }
+  else if (note < 12) { mention = "Passable"; cls = "passable"; }
+  else if (note < 14) { mention = "Assez Bien"; cls = "assez"; }
+  else if (note < 16) { mention = "Bien"; cls = "bien"; }
+  else { mention = "Tres Bien"; cls = "tresbien"; }
+
+  const span = document.createElement("span");
+  span.textContent = mention;
+  span.className = "badge " + cls;
+  tdMention.appendChild(span);
+
+  // Actions
+  const tdActions = document.createElement("td");
+  const btnSup = document.createElement("button");
+  btnSup.textContent = "Supprimer";
+
+  btnSup.onclick = () => {
+    tbody.removeChild(tr);
+    updateStats();
+  };
+
+  tdActions.appendChild(btnSup);
+
+  // hover effect
+  tr.addEventListener("mouseenter", () => tr.classList.add("hover"));
+  tr.addEventListener("mouseleave", () => tr.classList.remove("hover"));
+
+  tr.appendChild(tdNom);
+  tr.appendChild(tdPrenom);
+  tr.appendChild(tdNote);
+  tr.appendChild(tdMention);
+  tr.appendChild(tdActions);
+
+  tbody.appendChild(tr);
+
+  document.getElementById("nom").value = "";
+  document.getElementById("prenom").value = "";
+  document.getElementById("note").value = "";
+
+  updateStats();
+};
+
+// ---------- STATISTIQUES ----------
+function updateStats() {
+  const rows = [...tbody.querySelectorAll("tr")];
+
+  const notes = rows.map(r => +r.dataset.note);
+
+  const count = notes.length;
+
+  const avg = count ? (notes.reduce((a,b)=>a+b,0)/count).toFixed(2) : 0;
+  const max = count ? Math.max(...notes) : 0;
+  const min = count ? Math.min(...notes) : 0;
+
+  stats.textContent =
+    `Etudiants: ${count} | Moyenne: ${avg} | Max: ${max} | Min: ${min}`;
+}
+
+// ---------- RECHERCHE ----------
+recherche.addEventListener("input", () => {
+  const val = recherche.value.toLowerCase();
+
+  [...tbody.querySelectorAll("tr")].forEach(tr => {
+    const nom = tr.dataset.nom;
+    const prenom = tr.dataset.prenom;
+
+    if (nom.includes(val) || prenom.includes(val)) {
+      tr.style.display = "";
+    } else {
+      tr.style.display = "none";
+    }
+  });
+});
+
+// ---------- CTRL + F ----------
+window.addEventListener("keydown", (e) => {
+  if (e.ctrlKey && e.key === "f") {
+    e.preventDefault();
+    recherche.focus();
+  }
+
+  if (e.key === "Escape") {
+    recherche.value = "";
+    [...tbody.querySelectorAll("tr")].forEach(tr => tr.style.display = "");
+  }
+});
+
+// ---------- TRI ----------
+document.querySelectorAll("th[data-col]").forEach(th => {
+  th.addEventListener("click", () => {
+
+    const col = th.dataset.col;
+
+    ordre[col] = !ordre[col];
+
+    const rows = [...tbody.querySelectorAll("tr")];
+
+    rows.sort((a,b) => {
+      let A = a.dataset[col];
+      let B = b.dataset[col];
+
+      if (col === "note") {
+        A = +A; B = +B;
+      }
+
+      return ordre[col] ? A > B ? 1 : -1 : A < B ? 1 : -1;
+    });
+
+    rows.forEach(r => tbody.appendChild(r));
+  });
+});
+
+</script>
+
+</body>
+</html>

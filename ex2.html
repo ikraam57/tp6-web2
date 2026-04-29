@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Exercice 2</title>
+</head>
+<body>
+
+<img id="photo" src="https://picsum.photos/300/200" alt="Image aleatoire">
+
+<button id="btnVerifier">Verifier alt</button>
+<button id="btnModifier">Changer image</button>
+
+<p id="info"></p>
+
+<script>
+const img = document.getElementById("photo");
+const info = document.getElementById("info");
+
+document.getElementById("btnVerifier").onclick = () => {
+  if (img.hasAttribute("alt")) {
+    info.textContent = "Attribut alt present : " + img.getAttribute("alt");
+  } else {
+    info.textContent = "Attribut alt absent, ajout en cours...";
+    img.setAttribute("alt", "Photo sans description");
+  }
+};
+
+document.getElementById("btnModifier").onclick = () => {
+  img.setAttribute("src", "https://picsum.photos/300/201");
+  img.setAttribute("alt", "Nouvelle image chargee");
+
+  info.textContent =
+    "src = " + img.getAttribute("src") +
+    " | alt = " + img.getAttribute("alt");
+};
+</script>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Exercice 4</title>
+
+<style>
+#carte {
+  width: 300px;
+  padding: 20px;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.surligne {
+  background-color: #fff3cd;
+  border-color: #ffc107;
+  transform: scale(1.03);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.sombre {
+  background-color: #1e1e1e;
+  color: #f0f0f0;
+  border-color: #555;
+}
+</style>
+</head>
+<body>
+
+<div id="carte">
+  <h2>Carte interactive</h2>
+  <p>Survolez cette carte pour la mettre en evidence.</p>
+</div>
+
+<button id="btnSombre">Mode sombre</button>
+<button id="btnReset">Reinitialiser</button>
+
+<script>
+const carte = document.getElementById("carte");
+
+carte.addEventListener("mouseenter", () => carte.classList.add("surligne"));
+carte.addEventListener("mouseleave", () => carte.classList.remove("surligne"));
+
+document.getElementById("btnSombre").onclick = () => {
+  carte.classList.toggle("sombre");
+};
+
+document.getElementById("btnReset").onclick = () => {
+  carte.className = "";
+};
+</script>
+
+</body>
+</html>
